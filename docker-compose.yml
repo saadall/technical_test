@@ -1,0 +1,18 @@
+version: '3.7'
+
+services:
+  poc-cypress-app:
+    working_dir: /data/app
+    build: ./docker/app
+    networks:
+      poc-cypress_node:
+        ipv4_address: 172.31.150.3
+    volumes:
+      - ./:/data/app
+networks:
+  poc-cypress_node:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.31.150.0/24
+
